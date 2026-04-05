@@ -9,7 +9,6 @@ import {
 import { useLocation } from "react-router-dom";
 import fetchModel from "../../lib/fetchModelData";
 
-// Nhận props từ App.js
 function TopBar({ advancedFeatures, setAdvancedFeatures }) {
   const location = useLocation();
   const [context, setContext] = useState("");
@@ -42,8 +41,6 @@ function TopBar({ advancedFeatures, setAdvancedFeatures }) {
         <Typography variant="h5" color="inherit">
           Nguyễn Phú Đại
         </Typography>
-
-        {/* Ô Checkbox để bật/tắt Advanced Features */}
         <FormControlLabel
           control={
             <Checkbox

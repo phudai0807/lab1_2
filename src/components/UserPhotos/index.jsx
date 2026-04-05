@@ -11,7 +11,6 @@ import {
 import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import fetchModel from "../../lib/fetchModelData";
 
-// Nhận prop advancedFeatures từ App.js
 function UserPhotos({ advancedFeatures }) {
   const { userId } = useParams();
   const [photos, setPhotos] = useState([]);
@@ -24,17 +23,13 @@ function UserPhotos({ advancedFeatures }) {
       .catch((error) => console.log(error));
   }, [userId]);
 
-  // --- LOGIC CHO EXTRA CREDIT (DEEP LINKING) ---
-  // Lấy vị trí ảnh hiện tại từ URL (ví dụ: ?photoIndex=1)
   const queryParams = new URLSearchParams(location.search);
   let currentIndex = parseInt(queryParams.get("photoIndex")) || 0;
 
-  // Đảm bảo index không bị vượt quá giới hạn mảng
   if (currentIndex < 0) currentIndex = 0;
   if (photos.length > 0 && currentIndex >= photos.length)
     currentIndex = photos.length - 1;
 
-  // Hàm xử lý nút Next / Prev (Thay đổi URL để deep-link hoạt động)
   const handleNext = () =>
     navigate(`/photos/${userId}?photoIndex=${currentIndex + 1}`);
   const handlePrev = () =>
@@ -44,12 +39,10 @@ function UserPhotos({ advancedFeatures }) {
     return <Typography>Loading photos or no photos available...</Typography>;
   }
 
-  // NẾU BẬT TÍNH NĂNG NÂNG CAO -> HIỂN THỊ TỪNG ẢNH (STEPPER)
   if (advancedFeatures) {
     const photo = photos[currentIndex];
     return (
       <Box>
-        {/* Nút điều hướng */}
         <Box
           sx={{
             display: "flex",
@@ -77,7 +70,6 @@ function UserPhotos({ advancedFeatures }) {
           </Button>
         </Box>
 
-        {/* Khung hiển thị 1 ảnh duy nhất */}
         <Card sx={{ mb: 4 }}>
           <CardHeader
             title={`Posted on: ${new Date(photo.date_time).toLocaleString()}`}
@@ -126,7 +118,6 @@ function UserPhotos({ advancedFeatures }) {
     );
   }
 
-  // NẾU TẮT TÍNH NĂNG NÂNG CAO -> HIỂN THỊ DANH SÁCH CUỘN DÀI (Như cũ)
   return (
     <Box>
       {photos.map((photo) => (
